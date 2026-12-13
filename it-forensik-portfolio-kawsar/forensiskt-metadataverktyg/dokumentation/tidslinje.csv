@@ -1,0 +1,5 @@
+fil,filtyp_signatur,andelse_stammer,storlek_byte,exif_tagningstid,andrad,exif_kamera,exif_programvara,gps_lat,gps_lon,karta,sha256,md5
+bild_borlange.jpg,JPEG,ja,2079,2026-12-01 14:32:10,2026-12-13 16:43:00 +0100,Apple iPhone 15,Demo 1.0,60.4858,15.4371,https://www.openstreetmap.org/?mlat=60.4858&mlon=15.4371,6f9029674d9906400dff727ff6081cb335c83f2bd2c78e09224bcb751c14c70e,01d72dd8bc225d3926075fbb6e87538d
+dold_bild.txt,JPEG,NEJ,1964,2026-12-02 21:17:03,2026-12-13 16:43:00 +0100,Apple iPhone 15,Demo 1.0,,,,2a4880719ec555d8b90791e14751293dcd89de0815354e514616b89c042a3d26,583a4ad485c3973e7b127ca7f2a28b4e
+bild_utan_gps.jpg,JPEG,ja,1965,2026-12-03 09:05:44,2026-12-13 16:43:00 +0100,Apple iPhone 15,Demo 1.0,,,,2f7b9c052f88772ff1d7cfa92b56c4e1ab97dbf1ec6cfd02513db402e1e89f11,c3b48957077344b3f1e578cf1cb4e6c3
+anteckning.txt,okänd,-,19,,2026-12-13 16:43:00 +0100,,,,,,1c5233308fa80a5fbccde3cef07d97d481866e51a34aff979ee77c93577079f4,6f4bdb745d108f369f3fd33d150b3911

@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<dfxml xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.forensicswiki.org/wiki/Category:Digital_Forensics_XML" xmloutputversion="1.0">
+  <ns0:metadata>
+    <dc:type>Carve Report</dc:type>
+  </ns0:metadata>
+  <creator>
+    <package>PhotoRec</package>
+    <version>7.2</version>
+    <build_environment>
+      <compiler>GCC 4.2</compiler>
+      <library name="libext2fs" version="none" />
+      <library name="libewf" version="none" />
+      <library name="libjpeg" version="none" />
+      <library name="libntfs" version="none" />
+      <library name="zlib" version="1.2.12" />
+    </build_environment>
+    <execution_environment>
+      <os_sysname>Darwin</os_sysname>
+      <os_release>24.6.0</os_release>
+      <os_version>Darwin Kernel Version 24.6.0: Wed Nov  5 21:33:59 PST 2025; root:xnu-11417.140.69.705.2~1/RELEASE_ARM64_T8112</os_version>
+      <arch>arm64</arch>
+      <start_time>2026-12-13T17:37:34+0100</start_time>
+    </execution_environment>
+  </creator>
+  <source>
+    <image_filename>usb_arbetskopia.dmg</image_filename>
+    <sectorsize>512</sectorsize>
+    <image_size>67108864</image_size>
+    <volume>
+      <byte_runs>
+        <byte_run offset="0" img_offset="0" len="67108864" />
+      </byte_runs>
+      <block_size>2048</block_size>
+    </volume>
+  </source>
+  <configuration>
+  </configuration>
+  <fileobject>
+    <filename>f0000309.jpg</filename>
+    <filesize>5430</filesize>
+    <byte_runs>
+      <byte_run offset="0" img_offset="158208" len="6144" />
+    </byte_runs>
+  </fileobject>
+  <fileobject>
+    <filename>f0000321.jpg</filename>
+    <filesize>5430</filesize>
+    <byte_runs>
+      <byte_run offset="0" img_offset="164352" len="6144" />
+    </byte_runs>
+  </fileobject>
+  <fileobject>
+    <filename>f0000333.jpg</filename>
+    <filesize>5430</filesize>
+    <byte_runs>
+      <byte_run offset="0" img_offset="170496" len="6144" />
+    </byte_runs>
+  </fileobject>
+  <fileobject>
+    <filename>f0000345.pdf</filename>
+    <filesize>588</filesize>
+    <byte_runs>
+      <byte_run offset="0" img_offset="176640" len="2048" />
+    </byte_runs>
+  </fileobject>
+  <fileobject>
+    <filename>f0000349.pdf</filename>
+    <filesize>588</filesize>
+    <byte_runs>
+      <byte_run offset="0" img_offset="178688" len="2048" />
+    </byte_runs>
+  </fileobject>
+</dfxml>
