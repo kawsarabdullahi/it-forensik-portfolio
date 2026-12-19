@@ -1,26 +1,64 @@
 # Återskapa raderad data
 
-Praktiskt utbildningsprojekt genomfört på MacBook Pro (2022) med PhotoRec 7.2. Fem filer extraherades från en virtuell FAT16-disk efter radering av sju syntetiska testfiler.
+Ett kontrollerat experiment där jag raderade filer från en virtuell USB-sticka, återskapade dem med det forensiska verktyget **PhotoRec** och bevisade med SHA-256 att de återskapade filerna var identiska med originalen.
 
-## Säker labbmetod på Mac
+**Resultat:** 5 av 7 raderade filer återskapades (3 JPEG och 2 PDF). Alla 5 var identiska med originalen. Diskavbilden var oförändrad efter analysen.
 
-Använd en ny virtuell disk i Skivverktyg (Arkiv → Ny avbild → Tom avbild). Välj ett unikt namn, cirka 64–128 MiB, MS-DOS (FAT) och läs-/skrivbar avbild. Använd aldrig en fysisk disk eller en befintlig avbild. Ingen `dd` eller fysisk formatering behövs.
+Genomfört på MacBook Pro (2022) med macOS, PhotoRec 7.2 och Python 3.12. Fullständig redovisning finns i [RESULTAT.md](RESULTAT.md).
 
-1. Skapa testfiler i en ny lokal mapp med kommandot nedan. Behåll manifestet utanför avbilden.
-2. Kopiera endast testfilerna (inte manifestet) till den monterade virtuella volymen. Radera testfilerna där och töm endast volymens testfiler ur papperskorgen; undvik att tömma privata filer. Om detta inte kan göras säkert, avbryt.
-3. Mata ut avbilden. Skapa en rå kopia med Skivverktygets konverteringsfunktion om verktyget stödjer formatet, eller använd ett publikt utbildningsdataset med dokumenterad filtyp. En DMG är inte nödvändigtvis en rå diskavbild.
-4. Beräkna SHA-256 för avbilden, analysera en kopia med PhotoRec om formatet stöds och spara återställda filer i en separat mapp utanför avbilden. Autopsy kan användas i en kompatibel testmiljö.
-5. Jämför återställda filer med manifestet och fyll i RESULTAT.md. Kontrollera avbildens hash igen.
+## Varför går raderade filer att återskapa?
 
-```bash
-python3 -m pip install pillow
-python3 src/skapa_testfiler.py testfiler/
-# Efter återställning till aterskapat/:
-python3 src/verifiera.py testfiler/manifest.csv aterskapat/
+När en fil raderas tar filsystemet oftast bara bort **hänvisningen** till filen och markerar utrymmet som ledigt. Själva datan ligger kvar tills något annat skrivs över den. **Filkarvning** (file carving) letar efter filsignaturer i rådata, till exempel `FF D8 FF` för JPEG och `%PDF` för PDF, och kan därför återskapa filer utan filsystemets hjälp. Filnamnen går då förlorade, eftersom de lagras i filsystemet och inte i filen.
+
+## Metod
+
+```text
+1. Facit      → skapa 7 testfiler och ett hashmanifest (SHA-256) utanför disken
+2. Disk       → skapa en virtuell FAT16-disk på 64 MiB
+3. Radera     → kopiera testfilerna till disken, radera dem och mata ut disken
+4. Säkra      → gör en arbetskopia och kontrollera att SHA-256 är identiskt
+5. Återskapa  → kör PhotoRec mot arbetskopian, i läsläge, i diskens lediga utrymme
+6. Verifiera  → jämför återskapade filer med manifestet och kontrollera avbilden igen
 ```
 
-## Praktisk verifiering och utvärdering
+### Kommandon (macOS)
 
-Tre JPEG och två PDF extraherades. Inga TXT-filer återställdes. Fem av fem extraherade filer matchade regenererade referenser i en kompletterande hashkontroll i separat testmiljö. Kontroll mot originalmanifest och avbildens hash efter analys återstår.
+```bash
+# 1. Facit
+python src/skapa_testfiler.py ~/Desktop/lab3/testfiler
 
-Se [fullständig resultatrapport](RESULTAT.md) för metod, hashvärden och begränsningar.
+# 2. Virtuell FAT16-disk utan partitionstabell
+hdiutil create -size 64m -fs MS-DOS -volname TESTUSB -layout NONE ~/Desktop/lab3/usb.dmg
+hdiutil attach ~/Desktop/lab3/usb.dmg
+
+# 3. Kopiera (utan macOS-hjälpfiler), radera och mata ut
+cp -X ~/Desktop/lab3/testfiler/*.txt ~/Desktop/lab3/testfiler/*.jpg ~/Desktop/lab3/testfiler/*.pdf /Volumes/TESTUSB/
+rm /Volumes/TESTUSB/*.txt /Volumes/TESTUSB/*.jpg /Volumes/TESTUSB/*.pdf
+hdiutil detach /Volumes/TESTUSB
+
+# 4. Arbetskopia och hashkontroll
+cp ~/Desktop/lab3/usb.dmg ~/Desktop/lab3/usb_arbetskopia.dmg
+shasum -a 256 ~/Desktop/lab3/usb.dmg ~/Desktop/lab3/usb_arbetskopia.dmg
+
+# 5. Filkarvning (Search → Other → Free)
+photorec /log /d ~/Desktop/lab3/aterskapat/fil ~/Desktop/lab3/usb_arbetskopia.dmg
+
+# 6. Verifiering
+python src/verifiera.py ~/Desktop/lab3/testfiler/manifest.csv <mapp-med-återskapade-filer>
+shasum -a 256 ~/Desktop/lab3/usb.dmg ~/Desktop/lab3/usb_arbetskopia.dmg
+```
+
+PhotoRec installeras med `brew install testdisk`.
+
+## Projektets delar
+
+| Fil | Innehåll |
+|---|---|
+| `src/skapa_testfiler.py` | Skapar testfilerna och hashmanifestet |
+| `src/verifiera.py` | Jämför återskapade filer med manifestet på hashvärde, inte på filnamn |
+| `testresultat/originalmanifest.csv` | Facit: filnamn, storlek och SHA-256 för de 7 originalfilerna |
+| `testresultat/hashjamforelse.csv` | Vilken återskapad fil som motsvarar vilket original |
+| `testresultat/aterstallda/` | De 5 filer som PhotoRec återskapade |
+| `testresultat/report_anonymiserad.xml` | PhotoRecs rapport (DFXML) med var på disken varje fil låg |
+
+Alla testfiler är syntetiska. Inga personuppgifter förekommer.

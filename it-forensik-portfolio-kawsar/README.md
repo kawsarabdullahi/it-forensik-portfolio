@@ -10,7 +10,7 @@ Jag arbetar med identitetskontroll och dokumentgranskning i offentlig sektor och
 |---|---|---|
 | [Forensiskt metadataverktyg](forensiskt-metadataverktyg/) | Python, hashvärden (SHA-256), filsignaturer, EXIF- och GPS-analys, tidslinje, automatiska tester | Genomfört och testat på egen dator, december 2026 |
 | [iOS Backup-analys](ios-backup-analys/) | Mobilforensik, iPhone-säkerhetskopians struktur, SQL (`JOIN`, `GROUP BY`, `LIKE`), skrivskyddad analys, hashkontroll | Genomfört på syntetiska data på egen dator, december 2026 |
-| [Återskapa raderad data](aterskapa-raderad-data/) | PhotoRec, FAT16, diskavbilder och SHA-256 | Lokalt genomfört: 5 av 7 testfiler extraherades; jämförelse mot originalmanifest återstår |
+| [Återskapa raderad data](aterskapa-raderad-data/) | PhotoRec, FAT16, diskavbilder, filkarvning och SHA-256 | Genomfört på egen dator, december 2026: 5 av 7 testfiler återskapade, alla 5 identiska med originalen |
 
 ### Höjdpunkter från metadataverktyget
 
@@ -32,9 +32,12 @@ Detaljerade resultat finns i [RESULTAT.md](ios-backup-analys/RESULTAT.md).
 
 ### Höjdpunkter från filåterställning
 
-- Fem av sju syntetiska testfiler extraherades med PhotoRec på macOS.
-- Samtliga fem matchade regenererade referensfiler vid kompletterande hashkontroll i separat testmiljö. Originalmanifest och hash efter analys återstår.
-- Se [praktisk verifiering och utvärdering](aterskapa-raderad-data/RESULTAT.md).
+- **Återskapade raderade filer.** Sju syntetiska testfiler raderades från en virtuell FAT16-disk. PhotoRec återskapade fem av dem (tre JPEG och två PDF) från diskens lediga utrymme.
+- **Bevisade att filerna var identiska.** Med mitt verifieringsskript jämförde jag SHA-256 mot originalmanifestet: alla fem återskapade filer var identiska med originalen, trots att filnamnen gått förlorade.
+- **Bevisade att avbilden var orörd.** Analysen gjordes på en arbetskopia. SHA-256 för originalavbilden och arbetskopian var identiskt före analysen och vid kontroll sex dagar senare.
+- **Upptäckte hur lätt bevis påverkas.** macOS skapade automatiskt mappen `.fseventsd` på disken när den monterades, och filen `.DS_Store` när en mapp öppnades i Finder. Det visar varför skrivskydd är grundläggande i forensiskt arbete.
+
+Detaljerade resultat finns i [RESULTAT.md](aterskapa-raderad-data/RESULTAT.md).
 
 ## Arbetssätt
 
@@ -45,7 +48,7 @@ Detaljerade resultat finns i [RESULTAT.md](ios-backup-analys/RESULTAT.md).
 
 ## Kompetenser som visas
 
-Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Skrivskyddad analys · Felsökning · Teknisk dokumentation
+Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation
 
 ## Integritet
 
@@ -53,4 +56,4 @@ Endast syntetiska testfiler och påhittade demodata publiceras. Analysen av egna
 
 ## Utveckling och metodstöd
 
-Detta är min egen studieportfolio inom IT-forensik. Jag har genomfört praktiska övningar på min MacBook Pro (2022), kört och testat verktyg, arbetat med felsökning och dokumenterat resultaten. AI (Claude och ChatGPT) har använts för att ta fram den första versionen av koden och dokumentationen samt som stöd under arbetet. Lokala undersökningar och kompletterande kontroller i separat testmiljö redovisas var för sig i resultatrapporterna.
+Detta är min egen studieportfolio inom IT-forensik. Jag har genomfört alla praktiska övningar på min MacBook Pro (2022): kört och testat verktygen, gjort analyserna, felsökt och verifierat resultaten med hashvärden. AI-verktyg har använts för att ta fram den första versionen av koden och dokumentationen samt som stöd under arbetet. Alla resultat som redovisas kommer från mina egna körningar.
