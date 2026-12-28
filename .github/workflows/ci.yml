@@ -43,3 +43,39 @@ jobs:
           -r it-forensik-portfolio-kawsar/forensiskt-metadataverktyg/requirements.txt
           -r it-forensik-portfolio-kawsar/aterskapa-raderad-data/requirements.txt
           --ignore-vuln CVE-2026-137940
+
+  webbapp:
+    name: Webbapp - beroenden och attacktest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: it-forensik-portfolio-kawsar/sakerhetsgranskning-webbapp/kod/backend
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installera beroenden
+        run: npm ci
+
+      - name: Sårbarhetskontroll av beroenden (npm audit)
+        # Stoppar vid kritiska sårbarheter i det som körs i drift.
+        # Kvarstående lägre risker är bedömda i projektets README.
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Starta servern med tillfälliga hemligheter
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
+          echo "ADMIN_EMAIL=admin@example.com" >> .env
+          echo "ADMIN_PASSWORD=ci-$(openssl rand -hex 12)" >> .env
+          echo "PORT=5056" >> .env
+          nohup npm start > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s http://localhost:5056/products > /dev/null && break; sleep 1; done
+          cat server.log
+
+      - name: Attacktest (alla 7 attacker ska stoppas)
+        run: bash ../sakerhetstest/kontrollera.sh 5056
