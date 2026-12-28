@@ -34,7 +34,7 @@ SIGNATURER = {
 
 
 def hashvarden(fil: Path) -> tuple[str, str]:
-    sha, md5 = hashlib.sha256(), hashlib.md5()
+    sha, md5 = hashlib.sha256(), hashlib.md5(usedforsecurity=False)
     with fil.open("rb") as f:
         for block in iter(lambda: f.read(65536), b""):
             sha.update(block)
