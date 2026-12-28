@@ -1,5 +1,7 @@
 # IT-forensik – portfolio
 
+[![Tester och säkerhetsskanning](https://github.com/kawsarabdullahi/it-forensik-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/kawsarabdullahi/it-forensik-portfolio/actions/workflows/ci.yml)
+
 **Kawsar Abdullahi** · Kandidatexamen i informatik (systemvetenskap), Högskolan Dalarna · Cisco CCNA: Introduction to Networks
 
 Jag arbetar med identitetskontroll och dokumentgranskning i offentlig sektor och har utbildning i dokumentteknik, bland annat att upptäcka förfalskade och manipulerade handlingar. Den här portfolion visar hur jag bygger vidare på det mot **digital forensik**: att undersöka digitala spår metodiskt, verifiera resultat och tolka dem källkritiskt.
@@ -39,6 +41,23 @@ Detaljerade resultat finns i [RESULTAT.md](ios-backup-analys/RESULTAT.md).
 
 Detaljerade resultat finns i [RESULTAT.md](aterskapa-raderad-data/RESULTAT.md).
 
+## Automatiska tester och säkerhetsskanning (CI)
+
+Portfolion har en CI-pipeline i GitHub Actions ([ci.yml](../.github/workflows/ci.yml)) som körs automatiskt vid varje ändring:
+
+| Steg | Verktyg | Vad det kontrollerar |
+|---|---|---|
+| Automatiska tester | pytest | Att metadataverktyget ger rätt resultat |
+| Statisk säkerhetsanalys | Bandit | Osäkra mönster i Python-koden |
+| Sårbarhetskontroll av beroenden | pip-audit | Kända sårbarheter (CVE) i de bibliotek som används |
+
+**Så hanterade jag fynden:**
+
+- **Bandit hittade två fynd med hög allvarlighetsgrad** (B324, svaga hashfunktioner): MD5 i metadataverktyget och SHA-1 i demodatan för iOS-projektet. Hashvärdena används för identifiering och jämförelse, inte för kryptografiskt skydd (SHA-1 krävs dessutom för att efterlikna iOS fil-ID:n). Jag åtgärdade fynden genom att ange `usedforsecurity=False`, vilket gör syftet tydligt i koden. Verifieringen av filintegritet görs med SHA-256.
+- **pip-audit hittade en känd sårbarhet i Pillow** (CVE-2026-137940, krasch i `ImageMath` via manipulerade TIFF-filer). Ingen rättad version fanns ännu. Jag riskbedömde fyndet: en sökning i koden visade att `ImageMath` inte används och att verktygen inte läser TIFF-filer. Sårbarheten undantas därför i pipelinen med en dokumenterad motivering, och undantaget tas bort när en rättad version släpps.
+
+Arbetsgången följer principen *skanna, åtgärda, riskbedöm, dokumentera och verifiera*: samma kontroller kördes först lokalt och körs nu automatiskt.
+
 ## Arbetssätt
 
 1. **Arbeta på en kopia** och verifiera med hashvärden att originalet inte ändras.
@@ -48,7 +67,7 @@ Detaljerade resultat finns i [RESULTAT.md](aterskapa-raderad-data/RESULTAT.md).
 
 ## Kompetenser som visas
 
-Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation
+Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · CI/CD (GitHub Actions) · Säkerhetsskanning (Bandit, pip-audit) · Sårbarhetshantering · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation
 
 ## Integritet
 
