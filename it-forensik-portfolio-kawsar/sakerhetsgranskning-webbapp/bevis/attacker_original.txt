@@ -1,0 +1,21 @@
+
+== 1. Lista alla användare utan inloggning
+[{"id":1,"email":"admin@example.com","f_name":"Admin","l_name":"User","createdAt":"2026-12-28T20:02:04.294Z","updatedAt":"2026-12-28T20:02:04.405Z"},{"id":3,"email":"customer@example.com","f_name":"Regular","l_name":"Customer","createdAt":"2026-12-28T20:02:56.231Z","updatedAt":"2026-12-28T20:02:56.231Z"}]
+
+== 2. Ta bort produkt 1 utan inloggning
+{"error":"Kunde inte ta bort produkt: Produkt hittades inte"}
+
+== 3. Låtsas vara admin med egen header (X-User-Info)
+{"message":"Produkt borttagen"}
+
+== 4. Skapa ett eget admin-konto utan inloggning
+{"id":4,"email":"angripare@example.com","f_name":"Ang","l_name":"Ripare","role":"admin","updatedAt":"2026-12-28T20:11:54.697Z","createdAt":"2026-12-28T20:11:54.697Z"}
+
+== 5. Logga in med känt standardlösenord (Admin123)
+{"id":1,"email":"admin@example.com","f_name":"Admin","l_name":"User","role":"admin"}
+
+== 6. Förfalskad token signerad med gissad nyckel
+{"message":"Produkt borttagen"}
+
+== 7. Återställ hela databasen utan inloggning
+{"message":"Database reset successfully"} [HTTP 200]

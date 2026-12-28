@@ -1,0 +1,21 @@
+
+== 1. Lista alla användare utan inloggning
+{"error":"Inloggning krävs"}
+
+== 2. Ta bort produkt 1 utan inloggning
+{"error":"Inloggning krävs"}
+
+== 3. Låtsas vara admin med egen header (X-User-Info)
+{"error":"Inloggning krävs"}
+
+== 4. Skapa ett eget admin-konto utan inloggning
+{"error":"Inloggning krävs"}
+
+== 5. Logga in med känt standardlösenord (Admin123)
+{"error":"Invalid email or password"}
+
+== 6. Förfalskad token signerad med gissad nyckel
+{"error":"Inloggning krävs"}
+
+== 7. Återställ hela databasen utan inloggning
+{"error":"Inloggning krävs"} [HTTP 401]

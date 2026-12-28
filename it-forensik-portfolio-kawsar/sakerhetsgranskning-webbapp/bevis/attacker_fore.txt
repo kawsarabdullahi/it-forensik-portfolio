@@ -1,0 +1,10 @@
+== 1. Hämta alla användare utan inloggning ==
+[{"id":1,"email":"admin@example.com","f_name":"Admin","l_name":"User","createdAt":"2026-12-28T20:02:04.294Z","updatedAt":"2026-12-28T20:02:04.405Z"},{"id":2,"email":"customer@example.com","f_name":"Regular","l_name":"Customer","createdAt":"2026-12-28T20:02:04.298Z","updatedAt":"2026-12-28T20:02:04.508Z"}]
+== 2. Ta bort produkt 1 utan inloggning ==
+{"message":"Produkt borttagen"}
+== 3. Ta bort användare 2 utan inloggning ==
+{"message":"Användaren har tagits bort."}
+== 4. Användarlistan efteråt ==
+[{"id":1,"email":"admin@example.com","f_name":"Admin","l_name":"User","createdAt":"2026-12-28T20:02:04.294Z","updatedAt":"2026-12-28T20:02:04.405Z"}]
+== 5. Återställ hela databasen utan inloggning ==
+{"message":"Database reset successfully"} [HTTP 200]

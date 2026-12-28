@@ -13,6 +13,7 @@ Jag arbetar med identitetskontroll och dokumentgranskning i offentlig sektor och
 | [Forensiskt metadataverktyg](forensiskt-metadataverktyg/) | Python, hashvärden (SHA-256), filsignaturer, EXIF- och GPS-analys, tidslinje, automatiska tester | Genomfört och testat på egen dator, december 2026 |
 | [iOS Backup-analys](ios-backup-analys/) | Mobilforensik, iPhone-säkerhetskopians struktur, SQL (`JOIN`, `GROUP BY`, `LIKE`), skrivskyddad analys, hashkontroll | Genomfört på syntetiska data på egen dator, december 2026 |
 | [Återskapa raderad data](aterskapa-raderad-data/) | PhotoRec, FAT16, diskavbilder, filkarvning och SHA-256 | Genomfört på egen dator, december 2026: 5 av 7 testfiler återskapade, alla 5 identiska med originalen |
+| [Säkerhetsgranskning av webbapplikation](sakerhetsgranskning-webbapp/) | Attacktest mot API, behörighet och JWT, hemligheter i kod, `npm audit`, `gitleaks`, åtgärd och verifiering | Genomfört på egen dator, december 2026: 7 av 7 attacker lyckades före åtgärd och 0 av 7 efter |
 
 ### Höjdpunkter från metadataverktyget
 
@@ -41,6 +42,15 @@ Detaljerade resultat finns i [RESULTAT.md](ios-backup-analys/RESULTAT.md).
 
 Detaljerade resultat finns i [RESULTAT.md](aterskapa-raderad-data/RESULTAT.md).
 
+### Höjdpunkter från säkerhetsgranskningen
+
+- **Hittade kritiska brister i vårt eget grupprojekt.** Utan att logga in gick det att ta bort användare, skapa ett eget admin-konto och återställa hela databasen.
+- **Bevisade bristerna med attacktest.** Ett skript med sju attacker kördes mot en lokal kopia. Alla sju lyckades.
+- **Åtgärdade och verifierade.** Signerade inloggningstoken (JWT), behörighetskontroll på servern och lösenord flyttade ur koden. Efter åtgärderna stoppades alla sju attacker, medan en behörig administratör fortfarande kunde använda appen. Sårbarheterna i beroenden minskade från 34 till 6, och ingen kritisk finns kvar.
+- **Upptäckte att verktyg inte räcker.** `gitleaks` missade databaslösenordet, men en manuell sökning hittade det.
+
+Detaljerad rapport finns i [README.md](sakerhetsgranskning-webbapp/README.md).
+
 ## Automatiska tester och säkerhetsskanning (CI)
 
 Portfolion har en CI-pipeline i GitHub Actions ([ci.yml](../.github/workflows/ci.yml)) som körs automatiskt vid varje ändring:
@@ -50,6 +60,8 @@ Portfolion har en CI-pipeline i GitHub Actions ([ci.yml](../.github/workflows/ci
 | Automatiska tester | pytest | Att metadataverktyget ger rätt resultat |
 | Statisk säkerhetsanalys | Bandit | Osäkra mönster i Python-koden |
 | Sårbarhetskontroll av beroenden | pip-audit | Kända sårbarheter (CVE) i de bibliotek som används |
+| Sårbarhetskontroll av webbappen | npm audit | Kritiska sårbarheter i webbappens beroenden |
+| Attacktest | eget skript | Att alla sju attacker mot webbappen stoppas |
 
 **Så hanterade jag fynden:**
 
@@ -78,7 +90,7 @@ Sex studenter utvecklade ett närvarosystem integrerat i Microsoft Teams. System
 
 ## Kompetenser som visas
 
-Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · CI/CD (GitHub Actions) · Säkerhetsskanning (Bandit, pip-audit) · Sårbarhetshantering · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation · Realtidskommunikation (SignalR) · React och TypeScript · Grupparbete med extern kund
+Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · CI/CD (GitHub Actions) · Säkerhetsskanning (Bandit, pip-audit) · Sårbarhetshantering · Säkerhetstestning av API · Autentisering och behörighet (JWT) · Node.js och Express · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation · Realtidskommunikation (SignalR) · React och TypeScript · Grupparbete med extern kund
 
 ## Integritet
 

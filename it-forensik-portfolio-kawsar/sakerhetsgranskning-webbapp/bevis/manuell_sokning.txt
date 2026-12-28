@@ -1,0 +1,3 @@
+./gik2xk-grupp20-projekt-main/backend/config/config.json:4:    "password": "[BORTTAGET]",
+./gik2xk-grupp20-projekt-main/backend/config/config.json:12:    "password": null,
+./gik2xk-grupp20-projekt-main/backend/config/config.json:19:    "password": null,
