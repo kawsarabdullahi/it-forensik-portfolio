@@ -17,7 +17,7 @@ APPLE_EPOK = datetime(2001, 1, 1, tzinfo=timezone.utc)
 
 def fil_id(doman: str, sokvag: str) -> str:
     """iOS namnger varje fil med SHA-1 av 'domän-sökväg'."""
-    return hashlib.sha1(f"{doman}-{sokvag}".encode()).hexdigest()
+    return hashlib.sha1(f"{doman}-{sokvag}".encode(), usedforsecurity=False).hexdigest()
 
 
 def apple_tid_ns(ar, man, dag, tim, minut) -> int:
