@@ -58,6 +58,17 @@ Portfolion har en CI-pipeline i GitHub Actions ([ci.yml](../.github/workflows/ci
 
 Arbetsgången följer principen *skanna, åtgärda, riskbedöm, dokumentera och verifiera*: samma kontroller kördes först lokalt och körs nu automatiskt.
 
+## Grupprojekt från utbildningen
+
+**Office Presence Tracking System** för Sogeti, i kursen Projektbaserad systemutveckling (Högskolan Dalarna, våren 2026). Gruppens repo: [github.com/ubaxx/sogeti-presence-hub](https://github.com/ubaxx/sogeti-presence-hub)
+
+Sex studenter utvecklade ett närvarosystem integrerat i Microsoft Teams. Systemet visar i realtid vem som är på kontoret, vilket är viktigt för säkerheten vid en utrymning, och har rollbaserad åtkomst för administratörer. Det byggdes med React/TypeScript, .NET, Firebase Firestore och SignalR.
+
+- **Mitt huvudansvar var realtidsfunktionen med SignalR**, som gör att alla användare ser statusändringar direkt ([klientkoden för realtidsanslutningen](https://github.com/ubaxx/sogeti-presence-hub/blob/main/src/services/signalrPresence.ts)).
+- **Felsökte över hela systemet.** Ibland uppdaterades data i backend utan att synas i frontend. Jag löste det genom att följa hur data rörde sig mellan frontend, backend och kommunikationslagret, i stället för att felsöka delarna var för sig.
+- **Arbetade med otydliga krav.** Vi tolkade själva kundens behov, prioriterade funktioner och hanterade nya önskemål under arbetets gång. Vi satte också en intern deadline fyra dagar före den riktiga.
+- **Lärdom:** testa integrationen tidigt och dokumentera beslut löpande.
+
 ## Arbetssätt
 
 1. **Arbeta på en kopia** och verifiera med hashvärden att originalet inte ändras.
@@ -67,7 +78,7 @@ Arbetsgången följer principen *skanna, åtgärda, riskbedöm, dokumentera och 
 
 ## Kompetenser som visas
 
-Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · CI/CD (GitHub Actions) · Säkerhetsskanning (Bandit, pip-audit) · Sårbarhetshantering · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation
+Python · SQL och SQLite · Terminal (zsh/bash) · Virtuella Python-miljöer · pytest · Git och GitHub · CI/CD (GitHub Actions) · Säkerhetsskanning (Bandit, pip-audit) · Sårbarhetshantering · Hashfunktioner · Filsignaturer · EXIF och GPS · iOS-säkerhetskopior · Diskavbilder (hdiutil) · Filkarvning (PhotoRec) · Filsystem (FAT16) · Skrivskyddad analys · Felsökning · Teknisk dokumentation · Realtidskommunikation (SignalR) · React och TypeScript · Grupparbete med extern kund
 
 ## Integritet
 
