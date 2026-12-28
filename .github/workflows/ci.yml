@@ -1,0 +1,45 @@
+name: Tester och säkerhetsskanning
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Tester, Bandit och pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installera beroenden och säkerhetsverktyg
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r it-forensik-portfolio-kawsar/forensiskt-metadataverktyg/requirements.txt
+          pip install bandit pip-audit
+
+      - name: Kör automatiska tester (pytest)
+        working-directory: it-forensik-portfolio-kawsar/forensiskt-metadataverktyg
+        run: python -m pytest -v tests/
+
+      - name: Statisk säkerhetsanalys av koden (Bandit)
+        run: bandit -r it-forensik-portfolio-kawsar -x '*/tests/*'
+
+      - name: Sårbarhetskontroll av beroenden (pip-audit)
+        # CVE-2026-137940 (Pillow, ImageMath) undantas efter riskbedömning:
+        # verktygen använder inte ImageMath och läser inte TIFF-filer.
+        # Undantaget tas bort när Pillow släpper en rättad version.
+        run: >
+          pip-audit
+          -r it-forensik-portfolio-kawsar/forensiskt-metadataverktyg/requirements.txt
+          -r it-forensik-portfolio-kawsar/aterskapa-raderad-data/requirements.txt
+          --ignore-vuln CVE-2026-137940
